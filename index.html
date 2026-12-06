@@ -69,6 +69,7 @@ li{background:var(--card);border:2px solid var(--line);border-radius:18px;paddin
   <button id="go">Buka kejutannya</button>
 </div>
 
+  <audio id="lagu" src="lagu.mp3" loop></audio>
 <main id="main" class="wrap" hidden>
   <section>
     <h1>Selamat ulang tahun, <span class="nm"></span>!</h1>
@@ -133,6 +134,7 @@ function burst(x,y,list,n){n=n||14;for(let i=0;i<n;i++){const e=document.createE
 const mid=()=>[innerWidth/2,innerHeight/2];
 
 $('#go').onclick=()=>{
+    const a=$('#lagu');a.volume=.7;a.play().catch(()=>{});
   const n=$('#her').value.trim()||'Sayang',f=$('#me').value.trim();
   document.querySelectorAll('.nm').forEach(x=>x.textContent=n);
   $('#from').textContent=f||'seseorang yang sayang kamu';
